@@ -18,7 +18,7 @@
           <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Cart</a>
+          <a class="nav-link" href="/cart.html">Cart</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Contact</a>
@@ -57,7 +57,45 @@
     <script src="src/lib/tether.min.js"></script>
     <script src="src/lib/bootstrap.min.v4.js"></script>
     <script>
+        function addItem(arg1) {
+            console.log("add item");
+            console.log(arg1);
+        }
         $(document).ready(function() {
+
+            $.ajaxSetup({
+                contentType: "application/json; charset=utf-8"
+            });
+
+            $('#example').on('click', 'a.addToCart', function (e) {
+                e.preventDefault();
+                var $this = $(this);
+                // console.log($this.closest('tr').cells[0].innerHTML);
+                var $tr = $this.closest('tr');
+                var index = $tr.index();
+                // console.log(index);
+                var table = document.getElementById("example");
+                var sockId = table.rows[index+1].cells[0].innerHTML;
+                console.log(sockId);
+                var jsonData = {
+                    itemId: sockId,
+                    quantity: 1
+                };
+                $.ajax({
+                    url : "carts/1/items",
+                    type: "POST",
+                    data : JSON.stringify(jsonData),
+                    success: function(data, textStatus, jqXHR)
+                    {
+                        console.log('posted: ' + textStatus);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown)
+                    {
+                        console.log('error: ' + textStatus);
+                    }
+                });
+            } );
+
             $('#example').DataTable( {
                 "ajax": {
                     "url": "catalogue",
@@ -70,11 +108,12 @@
                     {
                         "data": null,
                         "className": "center",
-                        "defaultContent": "Gimme"
+                        "defaultContent": '<a href="" class="addToCart">Add</a>'
                     }
                   ]
             } );
         } );
+                        // "defaultContent": '<a onclick="addItem(this)" href="javascript:void(0);" class="editor_edit">Add</a>'
     </script>
 </body>
 </html>
