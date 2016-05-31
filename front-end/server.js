@@ -30,6 +30,7 @@ if (app.get('env') == "development") {
 }
 
 // TODO Add logging
+
 function handleError(res, reason, message, code) {
 	console.log("Error: " + reason);
 	res.status(code || 500).json({"error": message});
